@@ -1,0 +1,16 @@
+.amp/
+lean/.lake/
+video/audio/
+video/scenes/
+video/slider_comp/
+video/slider_frames/
+video/arc_*.mp4
+video/*.wav
+video/*.m4a
+video/concat.txt
+video/contact_sheet.png
+video/qa_scene*.png
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

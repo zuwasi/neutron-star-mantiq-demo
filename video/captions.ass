@@ -1,0 +1,33 @@
+﻿[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Segoe UI,30,&H00FFFFFF,&H00FFFFFF,&H00000000,&H38000000,0,0,0,0,100,100,0,0,4,0,0,2,60,60,34,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.35,0:00:05.43,Default,,0,0,0,,Let us explore the three-parameter neutron-star mass-radius relation\Nby Ofengeim, Shternin, and Piran,
+Dialogue: 0,0:00:05.43,0:00:09.59,Default,,0,0,0,,implemented and verified in Wolfram Mathematica 15.
+Dialogue: 0,0:00:10.44,0:00:17.43,Default,,0,0,0,,Eq. (1) defines radius using three physical parameters:\Nmaximum TOV mass, its radius, and the half-mass radius ratio.
+Dialogue: 0,0:00:17.43,0:00:23.64,Default,,0,0,0,,Wolfram verifies both defining boundary identities symbolically,
+Dialogue: 0,0:00:23.64,0:00:29.86,Default,,0,0,0,,and 12 Lean 4 theorems prove positivity, monotonicity,\Nand parameter cancellation with zero placeholders.
+Dialogue: 0,0:00:30.71,0:00:36.79,Default,,0,0,0,,Different dense-matter physics yields distinct mass-radius curves.
+Dialogue: 0,0:00:36.79,0:00:48.09,Default,,0,0,0,,Three Figure 2 classes from 1 solar mass to M_TOV:\Nnucleonic BSk24 (blue), hyperonic OGHF(NL3ωρ) (green), hybrid QHC19-A (red).
+Dialogue: 0,0:00:48.94,0:00:55.07,Default,,0,0,0,,In the live Manipulate explorer, varying one slider at a time\Nshifts the curve immediately on fixed axes.
+Dialogue: 0,0:00:55.07,0:01:01.58,Default,,0,0,0,,Varying M_TOV extends the stable branch;\Nshifting R_TOV translates the curve horizontally.
+Dialogue: 0,0:01:01.58,0:01:08.09,Default,,0,0,0,,Changing r_1/2 widens lower-mass stars,\Nbefore resetting cleanly to BSk24.
+Dialogue: 0,0:01:08.94,0:01:17.07,Default,,0,0,0,,Next, we benchmark Eq. (1) against published CompOSE\Nexact sequences above 1 solar mass.
+Dialogue: 0,0:01:17.07,0:01:25.70,Default,,0,0,0,,BSk24 achieves 0.16% relative RMS error,\Nand QHC19-A achieves 0.37%.
+Dialogue: 0,0:01:25.70,0:01:34.33,Default,,0,0,0,,Because hyperonic OGHF(NL3ωρ) from Ref. [72] is not public,\Nwe display the authors' Table A1 error without fabricating points.
+Dialogue: 0,0:01:35.18,0:01:43.16,Default,,0,0,0,,Beyond the mass-radius curve, Eqs. (2)-(4) perform the semi-analytic\NInverse Oppenheimer-Volkoff Mapping to core pressure P(ρ).
+Dialogue: 0,0:01:43.16,0:01:52.42,Default,,0,0,0,,Using canonical PRD Table 1 coefficients, BSk24 recovers central density\Nwithin 0.07% and pressure within 1.4%, matching the Zenodo [53] posterior.
+Dialogue: 0,0:01:52.42,0:02:00.72,Default,,0,0,0,,Nine additional Lean 4 theorems (21 total) formally prove global denominator\Npositivity and exact central sound-speed slope where a_0 cancels,
+Dialogue: 0,0:02:00.72,0:02:07.10,Default,,0,0,0,,plus low-density pressure suppression below ρ_TOV\Nfor all realistic half-mass radius ratios.
+Dialogue: 0,0:02:07.95,0:02:14.80,Default,,0,0,0,,One reproducible Mathematica package drives the entire workflow:\Nthe interactive notebook with both live Manipulate panels,
+Dialogue: 0,0:02:14.80,0:02:21.64,Default,,0,0,0,,16 passing MUnit tests, 34 automated audit checks,\Nand 21 Lean 4 theorems with zero warnings or placeholders,
+Dialogue: 0,0:02:21.64,0:02:27.51,Default,,0,0,0,,plus 4 publication figures and the 3D universal manifold,\Nall rebuilt in a single command.
+Dialogue: 0,0:02:28.36,0:02:37.98,Default,,0,0,0,,Illustrative Wolfram Mathematica and Lean 4 implementation\Nbased on the 2024 Physical Review D paper. Not a new scientific result.

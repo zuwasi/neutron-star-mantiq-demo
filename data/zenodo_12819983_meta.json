@@ -1,0 +1,197 @@
+﻿{
+    "created":  "2024-08-04T11:43:04.236868+00:00",
+    "modified":  "2024-08-04T11:43:04.805073+00:00",
+    "id":  12819983,
+    "conceptrecid":  "12819982",
+    "doi":  "10.5281/zenodo.12819983",
+    "conceptdoi":  "10.5281/zenodo.12819982",
+    "doi_url":  "https://doi.org/10.5281/zenodo.12819983",
+    "metadata":  {
+                     "title":  "A three-parameter characterization of neutron stars\u0027 mass-radius relation and equation of state",
+                     "doi":  "10.5281/zenodo.12819983",
+                     "publication_date":  "2024-07-25",
+                     "description":  "\u003cp\u003eA dataset for the paper \u003ca href=\"https://arxiv.org/abs/2404.17647\" target=\"_blank\" rel=\"noopener\"\u003eA three-parameter characterization of neutron stars\u0027 mass-radius relation and equation of state\u003c/a\u003e\u003c/p\u003e\n\u003cp\u003eSee\u003cstrong\u003e\u003cem\u003e Readme\u003c/em\u003e\u003c/strong\u003e file for details.\u003c/p\u003e\n\u003cp\u003eWe aslo provide the \u003ca href=\"https://github.com/pshternin/unicorrns\" target=\"_blank\" rel=\"noopener\"\u003eunicorrns\u003c/a\u003e python package wich allows to employ the results of our paper in a convenient way.\u003c/p\u003e\n\u003cp\u003eThe fitting subroutibe for NS mass and radius data analysis used in the paper is available at \u003ca href=\"https://github.com/pshternin/nsmr2eos\" target=\"_blank\" rel=\"noopener\"\u003ehttps://github.com/pshternin/nsmr2eos\u003c/a\u003e\u003c/p\u003e",
+                     "access_right":  "open",
+                     "creators":  [
+                                      {
+                                          "name":  "Ofengeim, Dmitry",
+                                          "affiliation":  "Hebrew University of Jerusalem"
+                                      },
+                                      {
+                                          "name":  "Shternin, Peter",
+                                          "affiliation":  "Ioffe Institute"
+                                      },
+                                      {
+                                          "name":  "Piran, Tsvi",
+                                          "affiliation":  "Hebrew University of Jerusalem"
+                                      }
+                                  ],
+                     "resource_type":  {
+                                           "title":  "Dataset",
+                                           "type":  "dataset"
+                                       },
+                     "license":  {
+                                     "id":  "cc-by-4.0"
+                                 },
+                     "relations":  {
+                                       "version":  [
+                                                       {
+                                                           "index":  0,
+                                                           "is_last":  true,
+                                                           "parent":  {
+                                                                          "pid_type":  "recid",
+                                                                          "pid_value":  "12819982"
+                                                                      }
+                                                       }
+                                                   ]
+                                   }
+                 },
+    "title":  "A three-parameter characterization of neutron stars\u0027 mass-radius relation and equation of state",
+    "links":  {
+                  "self":  "https://zenodo.org/api/records/12819983",
+                  "self_html":  "https://zenodo.org/records/12819983",
+                  "preview_html":  "https://zenodo.org/records/12819983?preview=1",
+                  "doi":  "https://doi.org/10.5281/zenodo.12819983",
+                  "self_doi":  "https://doi.org/10.5281/zenodo.12819983",
+                  "self_doi_html":  "https://zenodo.org/doi/10.5281/zenodo.12819983",
+                  "reserve_doi":  "https://zenodo.org/api/records/12819983/draft/pids/doi",
+                  "parent":  "https://zenodo.org/api/records/12819982",
+                  "parent_html":  "https://zenodo.org/records/12819982",
+                  "parent_doi":  "https://doi.org/10.5281/zenodo.12819982",
+                  "parent_doi_html":  "https://zenodo.org/doi/10.5281/zenodo.12819982",
+                  "self_iiif_manifest":  "https://zenodo.org/api/iiif/record:12819983/manifest",
+                  "self_iiif_sequence":  "https://zenodo.org/api/iiif/record:12819983/sequence/default",
+                  "files":  "https://zenodo.org/api/records/12819983/files",
+                  "media_files":  "https://zenodo.org/api/records/12819983/media-files",
+                  "thumbnails":  {
+                                     "10":  "https://zenodo.org/api/iiif/record:12819983:Readme.pdf/full/%5E10,/0/default.jpg",
+                                     "50":  "https://zenodo.org/api/iiif/record:12819983:Readme.pdf/full/%5E50,/0/default.jpg",
+                                     "100":  "https://zenodo.org/api/iiif/record:12819983:Readme.pdf/full/%5E100,/0/default.jpg",
+                                     "250":  "https://zenodo.org/api/iiif/record:12819983:Readme.pdf/full/%5E250,/0/default.jpg",
+                                     "750":  "https://zenodo.org/api/iiif/record:12819983:Readme.pdf/full/%5E750,/0/default.jpg",
+                                     "1200":  "https://zenodo.org/api/iiif/record:12819983:Readme.pdf/full/%5E1200,/0/default.jpg"
+                                 },
+                  "latest":  "https://zenodo.org/api/records/12819983/versions/latest",
+                  "latest_html":  "https://zenodo.org/records/12819983/latest",
+                  "versions":  "https://zenodo.org/api/records/12819983/versions",
+                  "draft":  "https://zenodo.org/api/records/12819983/draft",
+                  "access_links":  "https://zenodo.org/api/records/12819983/access/links",
+                  "access_grants":  "https://zenodo.org/api/records/12819983/access/grants",
+                  "access_users":  "https://zenodo.org/api/records/12819983/access/users",
+                  "access_request":  "https://zenodo.org/api/records/12819983/access/request",
+                  "access":  "https://zenodo.org/api/records/12819983/access",
+                  "communities":  "https://zenodo.org/api/records/12819983/communities",
+                  "communities-suggestions":  "https://zenodo.org/api/records/12819983/communities-suggestions",
+                  "request_deletion":  "https://zenodo.org/api/records/12819983/request-deletion",
+                  "file_modification":  "https://zenodo.org/api/records/12819983/file-modification",
+                  "quota_increase":  "https://zenodo.org/api/records/12819983/quota-increase",
+                  "requests":  "https://zenodo.org/api/records/12819983/requests"
+              },
+    "updated":  "2024-08-04T11:43:04.805073+00:00",
+    "recid":  "12819983",
+    "revision":  4,
+    "files":  [
+                  {
+                      "id":  "c875c86d-e045-405c-b91d-9fbdfbba7ee1",
+                      "key":  "MRcurvessamples.txt",
+                      "size":  124750182,
+                      "checksum":  "md5:599789dc9c8b45801fb5ad2f63de9755",
+                      "links":  {
+                                    "self":  "https://zenodo.org/api/records/12819983/files/MRcurvessamples.txt/content"
+                                }
+                  },
+                  {
+                      "id":  "2006be63-7d3c-49db-8a07-9dacced98481",
+                      "key":  "Prhocurvessamples.txt",
+                      "size":  124750182,
+                      "checksum":  "md5:cf6f08e1934bef8b026d5ed61cf151d8",
+                      "links":  {
+                                    "self":  "https://zenodo.org/api/records/12819983/files/Prhocurvessamples.txt/content"
+                                }
+                  },
+                  {
+                      "id":  "080f0c23-fcb6-4cfd-b97d-343a4f812dee",
+                      "key":  "Prhocurveswithuncsamples.txt",
+                      "size":  124750182,
+                      "checksum":  "md5:ea60b7229dd1e56a7f8317f32cbeb6db",
+                      "links":  {
+                                    "self":  "https://zenodo.org/api/records/12819983/files/Prhocurveswithuncsamples.txt/content"
+                                }
+                  },
+                  {
+                      "id":  "8d485f2d-38eb-4879-a94d-96ff2076bee1",
+                      "key":  "RMnormal.txt",
+                      "size":  19960,
+                      "checksum":  "md5:d7a9849b630758c662391e8ad8fa0efe",
+                      "links":  {
+                                    "self":  "https://zenodo.org/api/records/12819983/files/RMnormal.txt/content"
+                                }
+                  },
+                  {
+                      "id":  "33b6f8ee-c0d0-43ad-a1b4-2f5e873f6c07",
+                      "key":  "chain4b.txt",
+                      "size":  7432320,
+                      "checksum":  "md5:67f6ce7851be65f1ab7683547c3b86b4",
+                      "links":  {
+                                    "self":  "https://zenodo.org/api/records/12819983/files/chain4b.txt/content"
+                                }
+                  },
+                  {
+                      "id":  "5f1f8c65-3e39-4e55-9392-af72cb3e3a32",
+                      "key":  "Prhonormal_unc.txt",
+                      "size":  19960,
+                      "checksum":  "md5:737ef53c0dce41ae82e608f7f1971a93",
+                      "links":  {
+                                    "self":  "https://zenodo.org/api/records/12819983/files/Prhonormal_unc.txt/content"
+                                }
+                  },
+                  {
+                      "id":  "0edd35c3-ed42-4b4d-8aae-fd8a6099c657",
+                      "key":  "Prhonormal.txt",
+                      "size":  19960,
+                      "checksum":  "md5:84d7ca580db085127806948493b0903a",
+                      "links":  {
+                                    "self":  "https://zenodo.org/api/records/12819983/files/Prhonormal.txt/content"
+                                }
+                  },
+                  {
+                      "id":  "8e6d21d4-e2f1-4a72-baad-f3b80caca1de",
+                      "key":  "Posterior.zip",
+                      "size":  55714109,
+                      "checksum":  "md5:a31cee29cefc84a4848da99590afcd5c",
+                      "links":  {
+                                    "self":  "https://zenodo.org/api/records/12819983/files/Posterior.zip/content"
+                                }
+                  },
+                  {
+                      "id":  "ef9155a8-1600-43c6-9103-a9ec85c1cb43",
+                      "key":  "Readme.pdf",
+                      "size":  135719,
+                      "checksum":  "md5:237c9aed9809d7298fd2fd8a62cf77b7",
+                      "links":  {
+                                    "self":  "https://zenodo.org/api/records/12819983/files/Readme.pdf/content"
+                                }
+                  }
+              ],
+    "swh":  {
+
+            },
+    "owners":  [
+                   {
+                       "id":  "1164482"
+                   }
+               ],
+    "status":  "published",
+    "stats":  {
+                  "downloads":  256,
+                  "unique_downloads":  248,
+                  "views":  174,
+                  "unique_views":  170,
+                  "version_downloads":  256,
+                  "version_unique_downloads":  248,
+                  "version_unique_views":  170,
+                  "version_views":  174
+              },
+    "state":  "done",
+    "submitted":  true
+}

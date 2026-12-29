@@ -1,0 +1,38 @@
+{
+  "outdir": "video/audio",
+  "voice": "en-GB-RyanNeural",
+  "chunks": [
+    {
+      "name": "s1_intro",
+      "text": "Let us explore the three-parameter neutron-star mass-radius relation by Offen-game, Shtern-in, and Pee-rahn, implemented in Wolfram Mathematica fifteen."
+    },
+    {
+      "name": "s2_eq1_proofs",
+      "text": "Equation one defines radius using three physical parameters: maximum T O V mass, its radius, and the half-mass radius ratio. Wolfram verifies both boundary identities symbolically, and twelve Lean four theorems prove positivity, monotonicity, and parameter cancellation with zero placeholders."
+    },
+    {
+      "name": "s3_presets",
+      "text": "Different dense-matter physics yields distinct mass-radius curves. Here are the three Figure two classes from one solar mass to maximum mass: nucleonic B S K twenty four in blue, hyperonic N L three omega roe in green, and hybrid Q H C nineteen A in red."
+    },
+    {
+      "name": "s4_sliders",
+      "text": "In the live Manipulate explorer, changing one slider at a time shifts the curve immediately on fixed axes. Varying maximum mass extends the branch; shifting T O V radius translates it horizontally; and changing the half-mass ratio widens lower-mass stars before resetting to B S K twenty four."
+    },
+    {
+      "name": "s5_benchmark",
+      "text": "Next, we benchmark Equation one against published Comp-oze exact sequences above one solar mass. B S K twenty four achieves zero point one six percent relative R M S error, and Q H C nineteen A achieves zero point three seven percent. Because hyperonic N L three from reference seventy two is not public, we display the authors' reported Table A one error without fabricating points."
+    },
+    {
+      "name": "s6_iovm",
+      "text": "Beyond the mass-radius curve, Equations two through four perform the semi-analytic inverse Oppenheimer-Volkoff mapping directly from observable parameters to core pressure versus density. Using canonical Physical Review D Table one coefficients, B S K twenty four recovers central density within zero point zero seven percent and pressure within one point four percent, matching the Zenodo posterior band, while nine additional Lean four theorems prove global denominator positivity, exact central sound-speed slope, and low-density pressure suppression."
+    },
+    {
+      "name": "s7_exports",
+      "text": "One reproducible Mathematica package drives the entire workflow: the interactive notebook with both live Manipulate panels, sixteen passing M-Unit tests, thirty four automated audit checks, twenty one Lean four theorems, four publication figures, and the three-dimensional universal manifold, all rebuilt in a single command."
+    },
+    {
+      "name": "s8_outro",
+      "text": "Illustrative Wolfram Mathematica and Lean four implementation based on the twenty twenty four Physical Review D paper. Not a new scientific result."
+    }
+  ]
+}
