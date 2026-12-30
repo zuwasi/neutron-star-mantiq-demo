@@ -180,12 +180,13 @@ nbExpr = Notebook[{
 
   Cell["1. Load Package & Capture Environment", "Section"],
   Cell[
-    "Load the plain-text reusable package src/NeutronStarDemo.wl and log the Wolfram Language version, operating system, and paper citation for reproducibility.",
+    "Load the reusable package src/NeutronStarDemo.wl and log the Wolfram Language version, operating system, and paper citation. When this notebook is opened standalone (for example from Downloads without cloning the repository), Cell 1 automatically downloads src/NeutronStarDemo.wl, the public CompOSE/Zenodo data tables, and tests/NeutronStarTests.wlt from the public GitHub repository into a local temporary cache.",
     "Text"
   ],
   Cell[
-    "SeedRandom[42];\nSetDirectory[NotebookDirectory[]];\nGet[FileNameJoin[{Directory[], \"src\", \"NeutronStarDemo.wl\"}]];\nenv = CollectEnvironmentInfo[];\nDataset[env]",
-    "Input"
+    "SeedRandom[42];\nnbDir = Quiet @ Check[NotebookDirectory[], Directory[]];\nIf[!StringQ[nbDir] || !DirectoryQ[nbDir], nbDir = Directory[]];\nSetDirectory[nbDir];\n\n$rawBase = \"https://raw.githubusercontent.com/zuwasi/neutron-star-mantiq-demo/main/\";\n$projectRoot = SelectFirst[\n  {nbDir, ParentDirectory[nbDir]},\n  FileExistsQ[FileNameJoin[{#, \"src\", \"NeutronStarDemo.wl\"}]] &,\n  None\n];\n\nIf[$projectRoot === None,\n  $projectRoot = FileNameJoin[{$TemporaryDirectory, \"NeutronStarDemo\"}];\n  Scan[Quiet @ CreateDirectory[FileNameJoin[{$projectRoot, #}], CreateIntermediateDirectories -> True] &, {\"src\", \"data\", \"tests\"}];\n  Do[\n    With[{dst = FileNameJoin[{$projectRoot, rel}]},\n      If[!FileExistsQ[dst] || FileByteCount[dst] == 0,\n        URLDownload[$rawBase <> StringReplace[rel, \"\\\\\" -> \"/\"], dst]\n      ]\n    ],\n    {rel, {\n      \"src/NeutronStarDemo.wl\",\n      \"data/compose_BSK24_eos.mr\",\n      \"data/compose_QHC19A_eos.mr\",\n      \"data/RMnormal.txt\",\n      \"data/Prhonormal.txt\",\n      \"data/Prhonormal_unc.txt\",\n      \"tests/NeutronStarTests.wlt\"\n    }}\n  ];\n];\n\n$dataDir  = FileNameJoin[{$projectRoot, \"data\"}];\n$testsDir = FileNameJoin[{$projectRoot, \"tests\"}];\nSetDirectory[$projectRoot];\nGet[FileNameJoin[{$projectRoot, \"src\", \"NeutronStarDemo.wl\"}]];\nenv = CollectEnvironmentInfo[];\nDataset[env]",
+    "Input",
+    InitializationCell -> True
   ],
 
   Cell["2. The Physics in One Cell: Universal Eq. (1) & Symbolic Proofs", "Section"],
@@ -194,7 +195,7 @@ nbExpr = Notebook[{
     "Text"
   ],
   Cell[
-    "ClearAll[m, mt, rt, q];\nTraditionalForm[R[m] == RadiusApprox[m, mt, rt, q]]\nsymChecks = VerifySymbolicIdentities[];\nGrid[Prepend[KeyValueMap[{#1, #2} &, symChecks], {\"Symbolic Property\", \"Verified\"}], Frame -> All, Background -> {{None}, {LightGray, White}}]",
+    "ClearAll[m, mt, rt, q];\nTraditionalForm[R[m] == RadiusApprox[m, mt, rt, q]]\nsymChecks = VerifySymbolicIdentities[];\nIf[AssociationQ[symChecks],\n  Grid[Prepend[KeyValueMap[List, symChecks], {\"Symbolic Property\", \"Verified\"}], Frame -> All, Background -> {{None}, {LightGray, White}}],\n  \"Please evaluate Section 1 first to load NeutronStarDemo.wl.\"\n]",
     "Input"
   ],
 
@@ -234,7 +235,7 @@ nbExpr = Notebook[{
     "Text"
   ],
   Cell[
-    "bench = BuildBenchmarkSummary[FileNameJoin[{Directory[], \"data\"}]];\nPlotEmpiricalBenchmarkAndResiduals[bench, ImageSize -> 860]",
+    "bench = BuildBenchmarkSummary[$dataDir];\nPlotEmpiricalBenchmarkAndResiduals[bench, ImageSize -> 860]",
     "Input"
   ],
   Cell[
@@ -248,7 +249,7 @@ nbExpr = Notebook[{
     "Text"
   ],
   Cell[
-    "iovmSym = VerifyIOVMSymbolicIdentities[];\nGrid[Prepend[KeyValueMap[{#1, #2} &, iovmSym], {\"Eqs. (2)-(4) Symbolic Property\", \"Verified\"}], Frame -> All, Background -> {{None}, {LightGray, White}}]\niovmBench = EvaluateIOVMPresets[];\nGrid[\n  Prepend[\n    {#[\"PaperName\"], #[\"TableA1_RhoTOV\"], NumberForm[#[\"IOVM_RhoTOV_rho0\"], {4, 2}], NumberForm[#[\"IOVM_ErrRho_pct\"], {4, 2}],\n     #[\"TableA1_PTOV\"], NumberForm[#[\"IOVM_PTOV_rho0c2\"], {4, 2}], NumberForm[#[\"IOVM_ErrP_pct\"], {4, 2}],\n     #[\"TableA1_CsTOV\"], NumberForm[#[\"IOVM_CsTOV_c\"], {4, 3}], #[\"IOVM_Causal\"]} & /@ Values[iovmBench],\n    {\"EoS Model\", \"Ref rho_TOV\", \"IOVM rho_TOV\", \"Err rho [%]\", \"Ref P_TOV\", \"IOVM P_TOV\", \"Err P [%]\", \"Ref c_s\", \"IOVM c_s\", \"Causal (<1.05c)\"}\n  ],\n  Frame -> All, Background -> {{None}, {LightGray, White}}\n]\nPlotIOVMAndEoS[FileNameJoin[{Directory[], \"data\"}], ImageSize -> 860]",
+    "iovmSym = VerifyIOVMSymbolicIdentities[];\nIf[AssociationQ[iovmSym],\n  Grid[Prepend[KeyValueMap[List, iovmSym], {\"Eqs. (2)-(4) Symbolic Property\", \"Verified\"}], Frame -> All, Background -> {{None}, {LightGray, White}}],\n  \"Please evaluate Section 1 first to load NeutronStarDemo.wl.\"\n]\niovmBench = EvaluateIOVMPresets[];\nGrid[\n  Prepend[\n    {#[\"PaperName\"], #[\"TableA1_RhoTOV\"], NumberForm[#[\"IOVM_RhoTOV_rho0\"], {4, 2}], NumberForm[#[\"IOVM_ErrRho_pct\"], {4, 2}],\n     #[\"TableA1_PTOV\"], NumberForm[#[\"IOVM_PTOV_rho0c2\"], {4, 2}], NumberForm[#[\"IOVM_ErrP_pct\"], {4, 2}],\n     #[\"TableA1_CsTOV\"], NumberForm[#[\"IOVM_CsTOV_c\"], {4, 3}], #[\"IOVM_Causal\"]} & /@ Values[iovmBench],\n    {\"EoS Model\", \"Ref rho_TOV\", \"IOVM rho_TOV\", \"Err rho [%]\", \"Ref P_TOV\", \"IOVM P_TOV\", \"Err P [%]\", \"Ref c_s\", \"IOVM c_s\", \"Causal (<1.05c)\"}\n  ],\n  Frame -> All, Background -> {{None}, {LightGray, White}}\n]\nPlotIOVMAndEoS[$dataDir, ImageSize -> 860]",
     "Input"
   ],
   Cell[
@@ -262,7 +263,7 @@ nbExpr = Notebook[{
     "Text"
   ],
   Cell[
-    "val = RunValidationSuite[FileNameJoin[{Directory[], \"data\"}]];\ntr = TestReport[FileNameJoin[{Directory[], \"tests\", \"NeutronStarTests.wlt\"}]];\nPrint[\"KEY FINDINGS\"];\nPrint[\"1. Wolfram Kernel: \" <> val[\"Environment\"][\"Version\"]];\nPrint[\"2. Symbolic Identities (9 exact checks): AllPassed = \" <> ToString[val[\"SymbolicIdentities\"][\"AllPassed\"]]];\nPrint[\"3. MUnit VerificationTest Suite: \" <> ToString[tr[\"TestsSucceededCount\"]] <> \" passed, \" <> ToString[tr[\"TestsFailedCount\"]] <> \" failed.\"];\nPrint[\"4. R(1.4 M_sun) from Table A1 Eq. (1): BSk24 = \" <> ToString[NumberForm[val[\"PresetEvaluations\"][\"BSk24\"][\"R_at_1p4_km\"], {5, 2}]] <> \" km, OGHF(NL3wr) = \" <> ToString[NumberForm[val[\"PresetEvaluations\"][\"NL3wr\"][\"R_at_1p4_km\"], {5, 2}]] <> \" km, QHC19-A = \" <> ToString[NumberForm[val[\"PresetEvaluations\"][\"QHC19A\"][\"R_at_1p4_km\"], {5, 2}]] <> \" km.\"];\nPrint[\"5. CompOSE Exact M-R Residuals (full-precision params): BSk24 (N=139) rRMS = \" <> ToString[NumberForm[val[\"EmpiricalBenchmarks\"][\"BSk24_CompOSE_FullPrec\"][\"rRMS_NativeGrid_Percent\"], {4, 3}]] <> \"%, max = \" <> ToString[NumberForm[val[\"EmpiricalBenchmarks\"][\"BSk24_CompOSE_FullPrec\"][\"MaxAbsErr_NativeGrid_Percent\"], {4, 3}]] <> \"%; QHC19-A (N=99) rRMS = \" <> ToString[NumberForm[val[\"EmpiricalBenchmarks\"][\"QHC19A_CompOSE_FullPrec\"][\"rRMS_NativeGrid_Percent\"], {4, 3}]] <> \"%, max = \" <> ToString[NumberForm[val[\"EmpiricalBenchmarks\"][\"QHC19A_CompOSE_FullPrec\"][\"MaxAbsErr_NativeGrid_Percent\"], {4, 3}]] <> \"%.\"];\nPrint[\"6. Independent Lean 4 + Mathlib Formal Proof Lane: see lean/NeutronStarProofs.lean and docs/formalization_map.md.\"];",
+    "val = RunValidationSuite[$dataDir];\ntr = TestReport[FileNameJoin[{$testsDir, \"NeutronStarTests.wlt\"}]];\nPrint[\"KEY FINDINGS\"];\nPrint[\"1. Wolfram Kernel: \" <> val[\"Environment\"][\"Version\"]];\nPrint[\"2. Symbolic Identities (9 Eq. 1 + 7 IOVM checks): AllPassed = \" <> ToString[val[\"SymbolicIdentities\"][\"AllPassed\"] && val[\"IOVMSymbolicIdentities\"][\"AllPassed\"]]];\nPrint[\"3. MUnit VerificationTest Suite: \" <> ToString[tr[\"TestsSucceededCount\"]] <> \" passed, \" <> ToString[tr[\"TestsFailedCount\"]] <> \" failed.\"];\nPrint[\"4. R(1.4 M_sun) from Table A1 Eq. (1): BSk24 = \" <> ToString[NumberForm[val[\"PresetEvaluations\"][\"BSk24\"][\"R_at_1p4_km\"], {5, 2}]] <> \" km, OGHF(NL3wr) = \" <> ToString[NumberForm[val[\"PresetEvaluations\"][\"NL3wr\"][\"R_at_1p4_km\"], {5, 2}]] <> \" km, QHC19-A = \" <> ToString[NumberForm[val[\"PresetEvaluations\"][\"QHC19A\"][\"R_at_1p4_km\"], {5, 2}]] <> \" km.\"];\nPrint[\"5. CompOSE Exact M-R Residuals (full-precision params): BSk24 (N=139) rRMS = \" <> ToString[NumberForm[val[\"EmpiricalBenchmarks\"][\"BSk24_CompOSE_FullPrec\"][\"rRMS_NativeGrid_Percent\"], {4, 3}]] <> \"%, max = \" <> ToString[NumberForm[val[\"EmpiricalBenchmarks\"][\"BSk24_CompOSE_FullPrec\"][\"MaxAbsErr_NativeGrid_Percent\"], {4, 3}]] <> \"%; QHC19-A (N=99) rRMS = \" <> ToString[NumberForm[val[\"EmpiricalBenchmarks\"][\"QHC19A_CompOSE_FullPrec\"][\"rRMS_NativeGrid_Percent\"], {4, 3}]] <> \"%, max = \" <> ToString[NumberForm[val[\"EmpiricalBenchmarks\"][\"QHC19A_CompOSE_FullPrec\"][\"MaxAbsErr_NativeGrid_Percent\"], {4, 3}]] <> \"%.\"];\nPrint[\"6. Independent Lean 4 + Mathlib Formal Proof Lane: 21 kernel-checked theorems in lean/NeutronStarProofs.lean (0 sorry, 0 warnings).\"];",
     "Input"
   ],
 
